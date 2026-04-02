@@ -16,12 +16,13 @@
 </head>
 <body>
 
-  <div id="app">
+  <div id="app" class="mobile-show-editor">
 
     <div id="editor-panel">
       <div id="tab-bar">
         <button class="tab active" data-tab="html">HTML</button>
         <button class="tab" data-tab="css">CSS</button>
+        <button id="reset-btn" title="Reset editors to defaults">Reset</button>
       </div>
       <div id="editor-container">
         <div id="html-editor-wrap" class="editor-wrap"></div>
@@ -34,10 +35,18 @@
     <div id="preview-panel">
       <div id="preview-header">
         <span>Preview</span>
-        <button id="refresh-btn" title="Force refresh">&#8635;</button>
+        <div id="preview-controls">
+          <button id="dark-mode-btn" title="Switch to dark mode">&#9790;</button>
+          <button id="refresh-btn" title="Force refresh">&#8635;</button>
+        </div>
       </div>
       <iframe id="preview-frame" sandbox="allow-scripts"></iframe>
     </div>
+
+    <nav id="mobile-nav">
+      <button class="mobile-nav-btn active" data-view="editor">Editor</button>
+      <button class="mobile-nav-btn" data-view="preview">Preview</button>
+    </nav>
 
   </div>
 

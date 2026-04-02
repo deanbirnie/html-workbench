@@ -97,10 +97,10 @@ p {
   //
   // Shows the hint dropdown while the user is typing.
   // Skipped for deletions ('+delete') and programmatic setValue calls.
-
-  let hintTimer = null;
+  // Each editor gets its own timer to avoid cross-editor interference.
 
   function attachHints(editor, hintFn) {
+    let hintTimer = null;
     editor.on('change', function (cm, change) {
       // Ignore deletions and programmatic changes
       if (change.origin === 'setValue' || change.origin === '+delete') return;
@@ -131,8 +131,12 @@ p {
 
   const previewFrame = document.getElementById('preview-frame');
   let previewTimer = null;
+  let previewDark = false;
 
   function buildDoc() {
+    const darkBase = previewDark
+      ? 'html, body { background: #1a1a2e; color: #e0e0e0; }'
+      : '';
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -141,6 +145,7 @@ p {
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
+${darkBase}
 ${cssEditor.getValue()}
 </style>
 </head>
@@ -163,6 +168,24 @@ ${htmlEditor.getValue()}
   // Force-refresh button
   document.getElementById('refresh-btn').addEventListener('click', function () {
     previewFrame.srcdoc = buildDoc();
+  });
+
+  // Dark mode toggle for preview
+  const darkModeBtn = document.getElementById('dark-mode-btn');
+
+  darkModeBtn.addEventListener('click', function () {
+    previewDark = !previewDark;
+    previewFrame.classList.toggle('preview-dark', previewDark);
+    darkModeBtn.classList.toggle('active', previewDark);
+    darkModeBtn.innerHTML = previewDark ? '&#9728;' : '&#9790;';
+    darkModeBtn.title = previewDark ? 'Switch to light mode' : 'Switch to dark mode';
+    previewFrame.srcdoc = buildDoc();
+  });
+
+  // Reset button — restore both editors to their defaults
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    htmlEditor.setValue(DEFAULT_HTML);
+    cssEditor.setValue(DEFAULT_CSS);
   });
 
   // ── Tab switching ────────────────────────────────────────────────────────
@@ -225,6 +248,29 @@ ${htmlEditor.getValue()}
     // Refresh both editors after resize in case one was hidden
     htmlEditor.refresh();
     cssEditor.refresh();
+  });
+
+  // ── Mobile view switching ────────────────────────────────────────────────
+
+  document.querySelectorAll('.mobile-nav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const view = btn.dataset.view;
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+
+      appEl.classList.toggle('mobile-show-editor', view === 'editor');
+      appEl.classList.toggle('mobile-show-preview', view === 'preview');
+
+      if (view === 'editor') {
+        // CodeMirror needs a refresh when its container becomes visible again
+        setTimeout(function () {
+          (activeTab === 'html' ? htmlEditor : cssEditor).refresh();
+        }, 0);
+      }
+    });
   });
 
   // ── Initial render ───────────────────────────────────────────────────────
