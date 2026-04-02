@@ -16,7 +16,7 @@
 </head>
 <body>
 
-  <div id="app">
+  <div id="app" class="mobile-show-editor">
 
     <div id="editor-panel">
       <div id="tab-bar">
@@ -42,6 +42,11 @@
       </div>
       <iframe id="preview-frame" sandbox="allow-scripts"></iframe>
     </div>
+
+    <nav id="mobile-nav">
+      <button class="mobile-nav-btn active" data-view="editor">Editor</button>
+      <button class="mobile-nav-btn" data-view="preview">Preview</button>
+    </nav>
 
   </div>
 

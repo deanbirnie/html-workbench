@@ -239,3 +239,75 @@ li.CodeMirror-hint-active {
   background: #6c63ff;
   color: #fff;
 }
+
+/* ── Mobile layout ───────────────────────────────────────── */
+
+#mobile-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #app {
+    flex-direction: column;
+  }
+
+  /* Override any inline width set by the drag handler */
+  #editor-panel {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  #preview-panel {
+    min-width: 0;
+  }
+
+  #divider {
+    display: none;
+  }
+
+  /* Show only the active panel, let it fill the remaining space */
+  #app.mobile-show-editor #preview-panel,
+  #app.mobile-show-preview #editor-panel {
+    display: none;
+  }
+
+  #app.mobile-show-editor #editor-panel,
+  #app.mobile-show-preview #preview-panel {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  #mobile-nav {
+    display: flex;
+    flex-shrink: 0;
+    height: 52px;
+    background: #12122a;
+    border-top: 1px solid #2a2a4a;
+  }
+
+  .mobile-nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    border-right: 1px solid #2a2a4a;
+    color: #666;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .mobile-nav-btn:last-child {
+    border-right: none;
+  }
+
+  .mobile-nav-btn.active {
+    color: #6c63ff;
+    background: rgba(108, 99, 255, 0.08);
+  }
+
+  .mobile-nav-btn:not(.active):hover {
+    color: #aaa;
+  }
+}

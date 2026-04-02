@@ -250,6 +250,29 @@ ${htmlEditor.getValue()}
     cssEditor.refresh();
   });
 
+  // ── Mobile view switching ────────────────────────────────────────────────
+
+  document.querySelectorAll('.mobile-nav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const view = btn.dataset.view;
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+
+      appEl.classList.toggle('mobile-show-editor', view === 'editor');
+      appEl.classList.toggle('mobile-show-preview', view === 'preview');
+
+      if (view === 'editor') {
+        // CodeMirror needs a refresh when its container becomes visible again
+        setTimeout(function () {
+          (activeTab === 'html' ? htmlEditor : cssEditor).refresh();
+        }, 0);
+      }
+    });
+  });
+
   // ── Initial render ───────────────────────────────────────────────────────
 
   previewFrame.srcdoc = buildDoc();
